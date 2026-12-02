@@ -1,0 +1,1558 @@
+{
+ "meta": {
+  "name": "Estádio Jornalista Mário Filho (Maracanã)",
+  "documented_total": 77638,
+  "documented_released_for_events": 76896,
+  "documented_levels": "6 níveis físicos; 4 para o público: N1, N2, N3 e N5 (Anexo VII p.13)",
+  "sources": [
+   {
+    "id": "anexo_vii",
+    "title": "Anexo VII - Manual de Instalação do Complexo Esportivo do Maracanã (Governo do RJ, 2023)",
+    "url": "https://www.rj.gov.br/casacivil/sites/default/files/arquivos_paginas/08.%20Anexo%20VII%20-%20Manual%20de%20Instala%C3%A7%C3%A3o.pdf",
+    "used_for": "contagem por bloco (p.19-23), níveis (p.13-14), capacidades (p.18), gramado 105x68 (p.27), fileiras A-Z/AA-ZZ e vomitórios (p.29), portões (p.30-31), mapa de setores (p.18)"
+   },
+   {
+    "id": "anexo_x",
+    "title": "Anexo X - Manual de Instalação (texto idêntico ao Anexo VII na versão consultada)",
+    "url": "https://www.rj.gov.br/casacivil/sites/default/files/arquivos_paginas/13.Anexo%20X%20-%20Manual%20de%20Instala%C3%A7%C3%A3o_0.pdf"
+   },
+   {
+    "id": "site_mapa",
+    "title": "Mapa do Estádio do Maracanã",
+    "url": "https://www.estadiodomaracana.com.br/mapa-estadio-do-maracana/"
+   },
+   {
+    "id": "site_setores",
+    "title": "Setores do Estádio do Maracanã",
+    "url": "https://www.estadiodomaracana.com.br/setores-do-estadio-do-maracana/"
+   }
+  ]
+ },
+ "zones": {
+  "NI": {
+   "name": "Norte Inferior",
+   "sector": "Norte",
+   "level": "N1",
+   "paintable": true,
+   "color": "#43b05c"
+  },
+  "NS2": {
+   "name": "Norte Superior N2",
+   "sector": "Norte",
+   "level": "N2",
+   "paintable": true,
+   "color": "#23904a"
+  },
+  "NS5": {
+   "name": "Norte Superior N5",
+   "sector": "Norte",
+   "level": "N5",
+   "paintable": true,
+   "color": "#116231"
+  },
+  "SI": {
+   "name": "Sul Inferior",
+   "sector": "Sul",
+   "level": "N1",
+   "paintable": true,
+   "color": "#f2c75c"
+  },
+  "SS2": {
+   "name": "Sul Superior N2",
+   "sector": "Sul",
+   "level": "N2",
+   "paintable": true,
+   "color": "#eea23b"
+  },
+  "SS5": {
+   "name": "Sul Superior N5",
+   "sector": "Sul",
+   "level": "N5",
+   "paintable": true,
+   "color": "#dc7a22"
+  },
+  "LI": {
+   "name": "Leste Inferior",
+   "sector": "Leste",
+   "level": "N1",
+   "paintable": true,
+   "color": "#e8393f"
+  },
+  "LP": {
+   "name": "Leste Premium (Leste Mais)",
+   "sector": "Leste",
+   "level": "N1",
+   "paintable": true,
+   "color": "#c4202a"
+  },
+  "LS": {
+   "name": "Leste Superior",
+   "sector": "Leste",
+   "level": "N3",
+   "paintable": true,
+   "color": "#8e1420"
+  },
+  "OI": {
+   "name": "Oeste Inferior",
+   "sector": "Oeste",
+   "level": "N1",
+   "paintable": true,
+   "color": "#4373d4"
+  },
+  "MM": {
+   "name": "Maracanã Mais",
+   "sector": "Oeste",
+   "level": "N1",
+   "paintable": true,
+   "color": "#2952ab"
+  },
+  "CC": {
+   "name": "Cadeiras Cativas",
+   "sector": "Oeste",
+   "level": "N5",
+   "paintable": true,
+   "color": "#1d3172"
+  },
+  "IMP": {
+   "name": "Tribuna de Imprensa (bloco 506)",
+   "sector": "Oeste",
+   "level": "N5",
+   "paintable": false,
+   "color": "#5d6470"
+  },
+  "CAMO": {
+   "name": "Camarotes Oeste e Tribuna de Honra",
+   "sector": "Oeste",
+   "level": "N2/N3",
+   "paintable": false,
+   "color": "#6c4a8c"
+  },
+  "CAML": {
+   "name": "Camarotes Leste",
+   "sector": "Leste",
+   "level": "N2",
+   "paintable": false,
+   "color": "#6c4a8c"
+  }
+ },
+ "geometry": {
+  "_status": "ESTIMATIVA - reconstrução a partir do mapa oficial de setores (Anexo VII p.18).",
+  "pitch": {
+   "length": 105.0,
+   "width": 68.0,
+   "_status": "documentado (Anexo VII p.27)"
+  },
+  "eye_height": 1.7,
+  "bowl": {
+   "a0": 44.0,
+   "b0": 69.0,
+   "n_inner": 3.2,
+   "n_outer": 2.25,
+   "d_max": 72.0,
+   "_doc": "Superelipse |x/a|^n + |z/b|^n = 1 com x = leste(+), z = sul(+); a = a0 + d, b = b0 + d; n interpolado linearmente por d (afastamento horizontal da borda interna do anel inferior)."
+  },
+  "seat_depth_ratio": 0.55,
+  "aisle_width": 1.2,
+  "roof": {
+   "inner_d": 4.0,
+   "inner_y": 49.0,
+   "outer_d": 74.0,
+   "outer_y": 46.0,
+   "_status": "estimativa visual; cobertura documentada: ~96% dos assentos (Anexo VII p.18)"
+  },
+  "facade": {
+   "d": 76.0,
+   "height": 42.0
+  }
+ },
+ "lower_ring": {
+  "id": "inferior",
+  "anchor": {
+   "zones": [
+    "OI",
+    "MM"
+   ],
+   "polar_deg": 180.0
+  },
+  "layer": {
+   "id": "N1",
+   "level": "N1",
+   "d0": 0.0,
+   "rows": 37,
+   "row_depth": 0.8,
+   "y0": 1.2,
+   "rise0": 0.3,
+   "rise1": 0.45,
+   "_status": "37 fileiras (A até KK) inferidas da placa do vomitório dos blocos 115/116 (Anexo VII p.29: 'Q até BB descer', 'CC até KK subir'). Profundidade e espelhos estimados."
+  },
+  "segments": [
+   {
+    "block": "101",
+    "zone": "OI",
+    "count": 955
+   },
+   {
+    "block": "102",
+    "zone": "OI",
+    "count": 1157
+   },
+   {
+    "block": "103",
+    "zone": "OI",
+    "count": 543
+   },
+   {
+    "block": "103",
+    "zone": "MM",
+    "count": 574
+   },
+   {
+    "block": "104",
+    "zone": "MM",
+    "count": 972
+   },
+   {
+    "block": "105",
+    "zone": "MM",
+    "count": 611
+   },
+   {
+    "block": "105",
+    "zone": "OI",
+    "count": 507
+   },
+   {
+    "block": "106",
+    "zone": "OI",
+    "count": 1151
+   },
+   {
+    "block": "107",
+    "zone": "OI",
+    "count": 954
+   },
+   {
+    "block": "107",
+    "zone": "SI",
+    "count": 48
+   },
+   {
+    "block": "108",
+    "zone": "SI",
+    "count": 841
+   },
+   {
+    "block": "109",
+    "zone": "SI",
+    "count": 822
+   },
+   {
+    "block": "110",
+    "zone": "SI",
+    "count": 794
+   },
+   {
+    "block": "111",
+    "zone": "SI",
+    "count": 814
+   },
+   {
+    "block": "112",
+    "zone": "SI",
+    "count": 831
+   },
+   {
+    "block": "113",
+    "zone": "SI",
+    "count": 794
+   },
+   {
+    "block": "114",
+    "zone": "SI",
+    "count": 825
+   },
+   {
+    "block": "115",
+    "zone": "SI",
+    "count": 853
+   },
+   {
+    "block": "116",
+    "zone": "SI",
+    "count": 48
+   },
+   {
+    "block": "116",
+    "zone": "LI",
+    "count": 978
+   },
+   {
+    "block": "117",
+    "zone": "LI",
+    "count": 437
+   },
+   {
+    "block": "117",
+    "zone": "LP",
+    "count": 627
+   },
+   {
+    "block": "118",
+    "zone": "LP",
+    "count": 1165
+   },
+   {
+    "block": "119",
+    "zone": "LP",
+    "count": 1221
+   },
+   {
+    "block": "120",
+    "zone": "LP",
+    "count": 1165
+   },
+   {
+    "block": "121",
+    "zone": "LP",
+    "count": 616
+   },
+   {
+    "block": "121",
+    "zone": "LI",
+    "count": 453
+   },
+   {
+    "block": "122",
+    "zone": "LI",
+    "count": 989
+   },
+   {
+    "block": "122",
+    "zone": "NI",
+    "count": 48
+   },
+   {
+    "block": "123",
+    "zone": "NI",
+    "count": 850
+   },
+   {
+    "block": "124",
+    "zone": "NI",
+    "count": 824
+   },
+   {
+    "block": "125",
+    "zone": "NI",
+    "count": 785
+   },
+   {
+    "block": "126",
+    "zone": "NI",
+    "count": 733
+   },
+   {
+    "block": "127",
+    "zone": "NI",
+    "count": 731
+   },
+   {
+    "block": "128",
+    "zone": "NI",
+    "count": 792
+   },
+   {
+    "block": "129",
+    "zone": "NI",
+    "count": 822
+   },
+   {
+    "block": "130",
+    "zone": "NI",
+    "count": 845
+   },
+   {
+    "block": "101",
+    "zone": "NI",
+    "count": 48
+   }
+  ]
+ },
+ "upper_groups": [
+  {
+   "id": "UO",
+   "name": "Anel superior - Oeste",
+   "polar_from": 216.0,
+   "polar_to": 144.0,
+   "layers": [
+    {
+     "id": "CAM-O-N2",
+     "level": "N2",
+     "kind": "camarote",
+     "d0": 31.0,
+     "rows": 4,
+     "row_depth": 0.9,
+     "y0": 16.5,
+     "rise0": 0.3,
+     "rise1": 0.3,
+     "aisle": 0.3,
+     "segments": [
+      {
+       "block": "CAM201",
+       "zone": "CAMO",
+       "count": 14
+      },
+      {
+       "block": "CAM202",
+       "zone": "CAMO",
+       "count": 14
+      },
+      {
+       "block": "CAM203",
+       "zone": "CAMO",
+       "count": 16
+      },
+      {
+       "block": "CAM204",
+       "zone": "CAMO",
+       "count": 16
+      },
+      {
+       "block": "CAM205",
+       "zone": "CAMO",
+       "count": 18
+      },
+      {
+       "block": "CAM206",
+       "zone": "CAMO",
+       "count": 18
+      },
+      {
+       "block": "CAM207",
+       "zone": "CAMO",
+       "count": 16
+      },
+      {
+       "block": "CAM208",
+       "zone": "CAMO",
+       "count": 16
+      },
+      {
+       "block": "CAM209",
+       "zone": "CAMO",
+       "count": 16
+      },
+      {
+       "block": "CAM210",
+       "zone": "CAMO",
+       "count": 16
+      },
+      {
+       "block": "CAM211",
+       "zone": "CAMO",
+       "count": 16
+      },
+      {
+       "block": "CAM212",
+       "zone": "CAMO",
+       "count": 16
+      },
+      {
+       "block": "CAM213",
+       "zone": "CAMO",
+       "count": 23
+      },
+      {
+       "block": "CAM214",
+       "zone": "CAMO",
+       "count": 23
+      },
+      {
+       "block": "CAM215",
+       "zone": "CAMO",
+       "count": 23
+      },
+      {
+       "block": "CAM216",
+       "zone": "CAMO",
+       "count": 23
+      },
+      {
+       "block": "CAM217",
+       "zone": "CAMO",
+       "count": 23
+      },
+      {
+       "block": "CAM218",
+       "zone": "CAMO",
+       "count": 23
+      },
+      {
+       "block": "CAM219",
+       "zone": "CAMO",
+       "count": 23
+      },
+      {
+       "block": "CAM220",
+       "zone": "CAMO",
+       "count": 23
+      },
+      {
+       "block": "CAM221",
+       "zone": "CAMO",
+       "count": 23
+      },
+      {
+       "block": "CAM222",
+       "zone": "CAMO",
+       "count": 23
+      },
+      {
+       "block": "CAM223",
+       "zone": "CAMO",
+       "count": 23
+      },
+      {
+       "block": "CAM224",
+       "zone": "CAMO",
+       "count": 23
+      },
+      {
+       "block": "CAM225",
+       "zone": "CAMO",
+       "count": 23
+      },
+      {
+       "block": "CAM226",
+       "zone": "CAMO",
+       "count": 23
+      },
+      {
+       "block": "CAM227",
+       "zone": "CAMO",
+       "count": 19
+      },
+      {
+       "block": "CAM228",
+       "zone": "CAMO",
+       "count": 19
+      },
+      {
+       "block": "CAM229",
+       "zone": "CAMO",
+       "count": 16
+      },
+      {
+       "block": "CAM230",
+       "zone": "CAMO",
+       "count": 16
+      },
+      {
+       "block": "CAM231",
+       "zone": "CAMO",
+       "count": 18
+      },
+      {
+       "block": "CAM232",
+       "zone": "CAMO",
+       "count": 18
+      },
+      {
+       "block": "CAM233",
+       "zone": "CAMO",
+       "count": 16
+      },
+      {
+       "block": "CAM234",
+       "zone": "CAMO",
+       "count": 16
+      },
+      {
+       "block": "CAM235",
+       "zone": "CAMO",
+       "count": 19
+      },
+      {
+       "block": "CAM236",
+       "zone": "CAMO",
+       "count": 17
+      },
+      {
+       "block": "CAM237",
+       "zone": "CAMO",
+       "count": 15
+      },
+      {
+       "block": "CAM238",
+       "zone": "CAMO",
+       "count": 15
+      },
+      {
+       "block": "CAM239",
+       "zone": "CAMO",
+       "count": 15
+      }
+     ]
+    },
+    {
+     "id": "CAM-O-N3",
+     "level": "N3",
+     "kind": "camarote",
+     "d0": 31.0,
+     "rows": 4,
+     "row_depth": 0.9,
+     "y0": 21.0,
+     "rise0": 0.3,
+     "rise1": 0.3,
+     "aisle": 0.3,
+     "segments": [
+      {
+       "block": "CAM301",
+       "zone": "CAMO",
+       "count": 22
+      },
+      {
+       "block": "CAM302",
+       "zone": "CAMO",
+       "count": 22
+      },
+      {
+       "block": "CAM303",
+       "zone": "CAMO",
+       "count": 21
+      },
+      {
+       "block": "CAM304",
+       "zone": "CAMO",
+       "count": 22
+      },
+      {
+       "block": "CAM305",
+       "zone": "CAMO",
+       "count": 20
+      },
+      {
+       "block": "CAM306",
+       "zone": "CAMO",
+       "count": 20
+      },
+      {
+       "block": "CAM307",
+       "zone": "CAMO",
+       "count": 20
+      },
+      {
+       "block": "CAM308",
+       "zone": "CAMO",
+       "count": 20
+      },
+      {
+       "block": "CAM309",
+       "zone": "CAMO",
+       "count": 21
+      },
+      {
+       "block": "CAM310",
+       "zone": "CAMO",
+       "count": 21
+      },
+      {
+       "block": "CAM311",
+       "zone": "CAMO",
+       "count": 19
+      },
+      {
+       "block": "CAM312",
+       "zone": "CAMO",
+       "count": 19
+      },
+      {
+       "block": "CAM313",
+       "zone": "CAMO",
+       "count": 23
+      },
+      {
+       "block": "CAM314",
+       "zone": "CAMO",
+       "count": 23
+      },
+      {
+       "block": "CAM315",
+       "zone": "CAMO",
+       "count": 22
+      },
+      {
+       "block": "CAM316",
+       "zone": "CAMO",
+       "count": 40
+      },
+      {
+       "block": "TRIBUNA",
+       "zone": "CAMO",
+       "count": 82
+      },
+      {
+       "block": "CAM317",
+       "zone": "CAMO",
+       "count": 39
+      },
+      {
+       "block": "CAM318",
+       "zone": "CAMO",
+       "count": 23
+      },
+      {
+       "block": "CAM319",
+       "zone": "CAMO",
+       "count": 23
+      },
+      {
+       "block": "CAM320",
+       "zone": "CAMO",
+       "count": 23
+      },
+      {
+       "block": "CAM321",
+       "zone": "CAMO",
+       "count": 19
+      },
+      {
+       "block": "CAM322",
+       "zone": "CAMO",
+       "count": 19
+      },
+      {
+       "block": "CAM323",
+       "zone": "CAMO",
+       "count": 23
+      },
+      {
+       "block": "CAM324",
+       "zone": "CAMO",
+       "count": 20
+      },
+      {
+       "block": "CAM325",
+       "zone": "CAMO",
+       "count": 20
+      },
+      {
+       "block": "CAM326",
+       "zone": "CAMO",
+       "count": 20
+      },
+      {
+       "block": "CAM327",
+       "zone": "CAMO",
+       "count": 20
+      },
+      {
+       "block": "CAM328",
+       "zone": "CAMO",
+       "count": 20
+      },
+      {
+       "block": "CAM329",
+       "zone": "CAMO",
+       "count": 23
+      },
+      {
+       "block": "CAM330",
+       "zone": "CAMO",
+       "count": 21
+      },
+      {
+       "block": "CAM331",
+       "zone": "CAMO",
+       "count": 21
+      },
+      {
+       "block": "CAM332",
+       "zone": "CAMO",
+       "count": 21
+      }
+     ]
+    },
+    {
+     "id": "O-N5",
+     "level": "N5",
+     "d0": 40.0,
+     "rows": 22,
+     "row_depth": 0.85,
+     "y0": 27.0,
+     "rise0": 0.5,
+     "rise1": 0.56,
+     "segments": [
+      {
+       "block": "501",
+       "zone": "CC",
+       "count": 551
+      },
+      {
+       "block": "502",
+       "zone": "CC",
+       "count": 549
+      },
+      {
+       "block": "503",
+       "zone": "CC",
+       "count": 520
+      },
+      {
+       "block": "504",
+       "zone": "CC",
+       "count": 437
+      },
+      {
+       "block": "505",
+       "zone": "CC",
+       "count": 448
+      },
+      {
+       "block": "506",
+       "zone": "IMP",
+       "count": 264
+      },
+      {
+       "block": "507",
+       "zone": "CC",
+       "count": 448
+      },
+      {
+       "block": "508",
+       "zone": "CC",
+       "count": 434
+      },
+      {
+       "block": "509",
+       "zone": "CC",
+       "count": 519
+      },
+      {
+       "block": "510",
+       "zone": "CC",
+       "count": 561
+      },
+      {
+       "block": "511",
+       "zone": "CC",
+       "count": 552
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "US",
+   "name": "Anel superior - Sul",
+   "polar_from": 144.0,
+   "polar_to": 38.0,
+   "layers": [
+    {
+     "id": "S-N2",
+     "level": "N2",
+     "d0": 31.0,
+     "rows": 31,
+     "row_depth": 0.8,
+     "y0": 17.0,
+     "rise0": 0.4,
+     "rise1": 0.5,
+     "segments": [
+      {
+       "block": "201",
+       "zone": "SS2",
+       "count": 64
+      },
+      {
+       "block": "202",
+       "zone": "SS2",
+       "count": 526
+      },
+      {
+       "block": "203",
+       "zone": "SS2",
+       "count": 860
+      },
+      {
+       "block": "204",
+       "zone": "SS2",
+       "count": 533
+      },
+      {
+       "block": "205",
+       "zone": "SS2",
+       "count": 861
+      },
+      {
+       "block": "206",
+       "zone": "SS2",
+       "count": 445
+      },
+      {
+       "block": "207",
+       "zone": "SS2",
+       "count": 842
+      },
+      {
+       "block": "208",
+       "zone": "SS2",
+       "count": 535
+      },
+      {
+       "block": "209",
+       "zone": "SS2",
+       "count": 789
+      },
+      {
+       "block": "210",
+       "zone": "SS2",
+       "count": 602
+      },
+      {
+       "block": "211",
+       "zone": "SS2",
+       "count": 859
+      },
+      {
+       "block": "212",
+       "zone": "SS2",
+       "count": 530
+      },
+      {
+       "block": "213",
+       "zone": "SS2",
+       "count": 859
+      },
+      {
+       "block": "214",
+       "zone": "SS2",
+       "count": 535
+      },
+      {
+       "block": "215",
+       "zone": "SS2",
+       "count": 858
+      },
+      {
+       "block": "216",
+       "zone": "SS2",
+       "count": 531
+      },
+      {
+       "block": "217",
+       "zone": "SS2",
+       "count": 865
+      },
+      {
+       "block": "218",
+       "zone": "SS2",
+       "count": 528
+      },
+      {
+       "block": "219",
+       "zone": "SS2",
+       "count": 62
+      }
+     ]
+    },
+    {
+     "id": "S-N5",
+     "level": "N5",
+     "d0": 57.4,
+     "rows": 10,
+     "row_depth": 0.8,
+     "y0": 33.0,
+     "rise0": 0.55,
+     "rise1": 0.6,
+     "segments": [
+      {
+       "block": "512",
+       "zone": "SS5",
+       "count": 99
+      },
+      {
+       "block": "513",
+       "zone": "SS5",
+       "count": 222
+      },
+      {
+       "block": "514",
+       "zone": "SS5",
+       "count": 275
+      },
+      {
+       "block": "515",
+       "zone": "SS5",
+       "count": 279
+      },
+      {
+       "block": "516",
+       "zone": "SS5",
+       "count": 276
+      },
+      {
+       "block": "517",
+       "zone": "SS5",
+       "count": 275
+      },
+      {
+       "block": "518",
+       "zone": "SS5",
+       "count": 537
+      },
+      {
+       "block": "520",
+       "zone": "SS5",
+       "count": 222
+      },
+      {
+       "block": "521",
+       "zone": "SS5",
+       "count": 246
+      },
+      {
+       "block": "522",
+       "zone": "SS5",
+       "count": 260
+      },
+      {
+       "block": "523",
+       "zone": "SS5",
+       "count": 274
+      },
+      {
+       "block": "524",
+       "zone": "SS5",
+       "count": 272
+      },
+      {
+       "block": "525",
+       "zone": "SS5",
+       "count": 276
+      },
+      {
+       "block": "526",
+       "zone": "SS5",
+       "count": 274
+      },
+      {
+       "block": "527",
+       "zone": "SS5",
+       "count": 265
+      },
+      {
+       "block": "528",
+       "zone": "SS5",
+       "count": 236
+      },
+      {
+       "block": "529",
+       "zone": "SS5",
+       "count": 138
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "UL",
+   "name": "Anel superior - Leste",
+   "polar_from": 38.0,
+   "polar_to": -38.0,
+   "layers": [
+    {
+     "id": "CAM-L-N2",
+     "level": "N2",
+     "kind": "camarote",
+     "d0": 31.0,
+     "rows": 4,
+     "row_depth": 0.9,
+     "y0": 16.5,
+     "rise0": 0.3,
+     "rise1": 0.3,
+     "aisle": 0.3,
+     "segments": [
+      {
+       "block": "CAM240",
+       "zone": "CAML",
+       "count": 15
+      },
+      {
+       "block": "CAM241",
+       "zone": "CAML",
+       "count": 15
+      },
+      {
+       "block": "CAM242",
+       "zone": "CAML",
+       "count": 13
+      },
+      {
+       "block": "CAM243",
+       "zone": "CAML",
+       "count": 17
+      },
+      {
+       "block": "CAM244",
+       "zone": "CAML",
+       "count": 19
+      },
+      {
+       "block": "CAM245",
+       "zone": "CAML",
+       "count": 16
+      },
+      {
+       "block": "CAM246",
+       "zone": "CAML",
+       "count": 16
+      },
+      {
+       "block": "CAM247",
+       "zone": "CAML",
+       "count": 17
+      },
+      {
+       "block": "CAM248",
+       "zone": "CAML",
+       "count": 17
+      },
+      {
+       "block": "CAM249",
+       "zone": "CAML",
+       "count": 16
+      },
+      {
+       "block": "CAM250",
+       "zone": "CAML",
+       "count": 19
+      },
+      {
+       "block": "CAM251",
+       "zone": "CAML",
+       "count": 19
+      },
+      {
+       "block": "CAM252",
+       "zone": "CAML",
+       "count": 19
+      },
+      {
+       "block": "CAM253",
+       "zone": "CAML",
+       "count": 23
+      },
+      {
+       "block": "CAM254",
+       "zone": "CAML",
+       "count": 23
+      },
+      {
+       "block": "CAM255",
+       "zone": "CAML",
+       "count": 23
+      },
+      {
+       "block": "CAM256",
+       "zone": "CAML",
+       "count": 23
+      },
+      {
+       "block": "CAM257",
+       "zone": "CAML",
+       "count": 23
+      },
+      {
+       "block": "LOUNGE",
+       "zone": "CAML",
+       "count": 0,
+       "gap_weight": 69,
+       "note": "Camarotes 258-260: Lounge Bossa Nova (sem assentos listados)"
+      },
+      {
+       "block": "CAM261",
+       "zone": "CAML",
+       "count": 23
+      },
+      {
+       "block": "CAM262",
+       "zone": "CAML",
+       "count": 23
+      },
+      {
+       "block": "CAM263",
+       "zone": "CAML",
+       "count": 23
+      },
+      {
+       "block": "CAM264",
+       "zone": "CAML",
+       "count": 23
+      },
+      {
+       "block": "CAM265",
+       "zone": "CAML",
+       "count": 23
+      },
+      {
+       "block": "CAM266",
+       "zone": "CAML",
+       "count": 23
+      },
+      {
+       "block": "CAM267",
+       "zone": "CAML",
+       "count": 17
+      },
+      {
+       "block": "CAM268",
+       "zone": "CAML",
+       "count": 17
+      },
+      {
+       "block": "CAM269",
+       "zone": "CAML",
+       "count": 16
+      },
+      {
+       "block": "CAM270",
+       "zone": "CAML",
+       "count": 16
+      },
+      {
+       "block": "CAM271",
+       "zone": "CAML",
+       "count": 19
+      },
+      {
+       "block": "CAM272",
+       "zone": "CAML",
+       "count": 19
+      },
+      {
+       "block": "CAM273",
+       "zone": "CAML",
+       "count": 19
+      },
+      {
+       "block": "CAM274",
+       "zone": "CAML",
+       "count": 19
+      },
+      {
+       "block": "CAM275",
+       "zone": "CAML",
+       "count": 16
+      },
+      {
+       "block": "CAM276",
+       "zone": "CAML",
+       "count": 16
+      },
+      {
+       "block": "CAM277",
+       "zone": "CAML",
+       "count": 15
+      },
+      {
+       "block": "CAM278",
+       "zone": "CAML",
+       "count": 15
+      }
+     ]
+    },
+    {
+     "id": "L-N3",
+     "level": "N3",
+     "d0": 36.0,
+     "rows": 40,
+     "row_depth": 0.8,
+     "y0": 21.0,
+     "rise0": 0.44,
+     "rise1": 0.56,
+     "segments": [
+      {
+       "block": "301",
+       "zone": "LS",
+       "count": 923
+      },
+      {
+       "block": "302",
+       "zone": "LS",
+       "count": 622
+      },
+      {
+       "block": "303",
+       "zone": "LS",
+       "count": 824
+      },
+      {
+       "block": "304",
+       "zone": "LS",
+       "count": 704
+      },
+      {
+       "block": "305",
+       "zone": "LS",
+       "count": 858
+      },
+      {
+       "block": "306",
+       "zone": "LS",
+       "count": 563
+      },
+      {
+       "block": "307",
+       "zone": "LS",
+       "count": 912
+      },
+      {
+       "block": "308",
+       "zone": "LS",
+       "count": 590
+      },
+      {
+       "block": "309",
+       "zone": "LS",
+       "count": 854
+      },
+      {
+       "block": "310",
+       "zone": "LS",
+       "count": 750
+      },
+      {
+       "block": "311",
+       "zone": "LS",
+       "count": 740
+      },
+      {
+       "block": "312",
+       "zone": "LS",
+       "count": 730
+      },
+      {
+       "block": "313",
+       "zone": "LS",
+       "count": 884
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "UN",
+   "name": "Anel superior - Norte",
+   "polar_from": -38.0,
+   "polar_to": -144.0,
+   "layers": [
+    {
+     "id": "N-N2",
+     "level": "N2",
+     "d0": 31.0,
+     "rows": 31,
+     "row_depth": 0.8,
+     "y0": 17.0,
+     "rise0": 0.4,
+     "rise1": 0.5,
+     "segments": [
+      {
+       "block": "220",
+       "zone": "NS2",
+       "count": 62
+      },
+      {
+       "block": "221",
+       "zone": "NS2",
+       "count": 520
+      },
+      {
+       "block": "222",
+       "zone": "NS2",
+       "count": 864
+      },
+      {
+       "block": "223",
+       "zone": "NS2",
+       "count": 530
+      },
+      {
+       "block": "224",
+       "zone": "NS2",
+       "count": 858
+      },
+      {
+       "block": "225",
+       "zone": "NS2",
+       "count": 536
+      },
+      {
+       "block": "226",
+       "zone": "NS2",
+       "count": 861
+      },
+      {
+       "block": "227",
+       "zone": "NS2",
+       "count": 527
+      },
+      {
+       "block": "228",
+       "zone": "NS2",
+       "count": 868
+      },
+      {
+       "block": "229",
+       "zone": "NS2",
+       "count": 525
+      },
+      {
+       "block": "230",
+       "zone": "NS2",
+       "count": 863
+      },
+      {
+       "block": "231",
+       "zone": "NS2",
+       "count": 523
+      },
+      {
+       "block": "232",
+       "zone": "NS2",
+       "count": 528
+      },
+      {
+       "block": "233",
+       "zone": "NS2",
+       "count": 528
+      },
+      {
+       "block": "234",
+       "zone": "NS2",
+       "count": 868
+      },
+      {
+       "block": "235",
+       "zone": "NS2",
+       "count": 526
+      },
+      {
+       "block": "236",
+       "zone": "NS2",
+       "count": 862
+      },
+      {
+       "block": "237",
+       "zone": "NS2",
+       "count": 525
+      },
+      {
+       "block": "238",
+       "zone": "NS2",
+       "count": 63
+      }
+     ]
+    },
+    {
+     "id": "N-N5",
+     "level": "N5",
+     "d0": 57.4,
+     "rows": 10,
+     "row_depth": 0.8,
+     "y0": 33.0,
+     "rise0": 0.55,
+     "rise1": 0.6,
+     "segments": [
+      {
+       "block": "530",
+       "zone": "NS5",
+       "count": 130
+      },
+      {
+       "block": "531",
+       "zone": "NS5",
+       "count": 234
+      },
+      {
+       "block": "532",
+       "zone": "NS5",
+       "count": 274
+      },
+      {
+       "block": "533",
+       "zone": "NS5",
+       "count": 273
+      },
+      {
+       "block": "534",
+       "zone": "NS5",
+       "count": 274
+      },
+      {
+       "block": "535",
+       "zone": "NS5",
+       "count": 548
+      },
+      {
+       "block": "537",
+       "zone": "NS5",
+       "count": 259
+      },
+      {
+       "block": "538",
+       "zone": "NS5",
+       "count": 249
+      },
+      {
+       "block": "539",
+       "zone": "NS5",
+       "count": 225
+      },
+      {
+       "block": "540",
+       "zone": "NS5",
+       "count": 248
+      },
+      {
+       "block": "541",
+       "zone": "NS5",
+       "count": 273
+      },
+      {
+       "block": "542",
+       "zone": "NS5",
+       "count": 275
+      },
+      {
+       "block": "543",
+       "zone": "NS5",
+       "count": 273
+      },
+      {
+       "block": "544",
+       "zone": "NS5",
+       "count": 274
+      },
+      {
+       "block": "545",
+       "zone": "NS5",
+       "count": 272
+      },
+      {
+       "block": "546",
+       "zone": "NS5",
+       "count": 236
+      },
+      {
+       "block": "547",
+       "zone": "NS5",
+       "count": 114
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "default_seat_color": "#8d97a6",
+ "unavailable_seat_color": "#4a4f58"
+}

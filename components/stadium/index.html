@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maracanã Studio - estádio</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app" class="mode-editor layout-split">
+  <aside id="side"></aside>
+  <main id="views">
+    <section id="view2d" class="view">
+      <header class="vhead">
+        <div class="seg" id="v2d-mode">
+          <button data-v="pano" class="on" title="Arquibancadas desenroladas, como vistas do meio-campo">Arquibancada</button>
+          <button data-v="plan" title="Planta: vista de cima, Norte para cima">Planta</button>
+        </div>
+        <div class="grow"></div>
+        <button class="ico" id="v2d-fit" title="Enquadrar (tecla 0)">⤢</button>
+        <button class="ico" id="v2d-zin" title="Aproximar">+</button>
+        <button class="ico" id="v2d-zout" title="Afastar">−</button>
+      </header>
+      <div class="stage" id="stage2d"><canvas id="c2d"></canvas><div class="labels" id="labels2d"></div><div class="rect" id="rect2d"></div></div>
+      <footer class="vfoot"><span id="hover2d">Passe o mouse sobre uma cadeira</span></footer>
+    </section>
+    <section id="view3d" class="view">
+      <header class="vhead wrap">
+        <div class="seg" id="cam-mode" title="Câmera">
+          <button data-v="field" class="on" title="Na marca do meio-campo, altura dos olhos">Gramado</button>
+          <button data-v="aerial" title="Visão aérea (orbitar)">Aérea</button>
+          <button data-v="top" title="Do alto da arquibancada">Topo</button>
+          <button data-v="sector" title="Aproximada de um setor">Setor</button>
+        </div>
+        <div class="seg" id="cam-dir" title="Direção">
+          <button data-v="N" class="on">N</button><button data-v="S">S</button><button data-v="L">L</button><button data-v="O">O</button>
+        </div>
+        <div class="seg" id="light-mode" title="Iluminação">
+          <button data-v="day" class="on">Dia</button><button data-v="night">Noite</button><button data-v="flood">Refletores</button>
+        </div>
+        <div class="seg" id="i3d-mode" title="O que o mouse faz na cena 3D">
+          <button data-v="nav" class="on" title="Arrastar gira a câmera">Navegar</button>
+          <button data-v="paint" title="Usa a ferramenta atual direto no 3D (botão direito gira)">Pintar</button>
+          <button data-v="select" title="Seleciona cadeiras no 3D (botão direito gira)">Selecionar</button>
+        </div>
+        <button class="ico" id="roof-btn" title="Cobertura: visível / translúcida / oculta">☂</button>
+        <button class="ico" id="shot-btn" title="Baixar imagem PNG da vista 3D">⤓</button>
+        <button class="ico" id="shot-send" title="Enviar imagem 3D ao projeto (para baixar na página Projetos)">⇪</button>
+      </header>
+      <div class="stage" id="stage3d"><canvas id="c3d"></canvas><div class="rect" id="rect3d"></div><div class="compass" id="compass"></div></div>
+      <footer class="vfoot"><span id="hover3d">Arraste para olhar ao redor · roda do mouse = zoom</span></footer>
+    </section>
+  </main>
+  <div id="layout-switch" class="seg small">
+    <button data-v="split" class="on" title="2D e 3D lado a lado">2D + 3D</button><button data-v="2d">2D</button><button data-v="3d">3D</button>
+  </div>
+  <div id="toast"></div>
+  <div id="loading"><div class="spin"></div><div id="loading-text">Carregando o Maracanã…</div></div>
+</div>
+<script type="module" src="main.js"></script>
+</body>
+</html>

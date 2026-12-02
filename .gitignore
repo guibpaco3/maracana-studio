@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+# gerados automaticamente na primeira execução
+data/*.db
+data/*.db-*
+components/stadium/data/
