@@ -10,6 +10,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 #side{width:248px;flex:none;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow-y:auto;padding:10px 10px 16px}
 #side::-webkit-scrollbar{width:8px} #side::-webkit-scrollbar-thumb{background:#2a3a33;border-radius:8px}
 #views{flex:1;display:flex;gap:8px;min-width:0}
+/* em telas estreitas, 2D em cima e 3D embaixo (cada vista fica com a largura toda) */
+@media (max-width:1280px){.layout-split #views{flex-direction:column}.layout-split #view2d{flex:1.15}}
 .view{flex:1;min-width:0;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .layout-2d #view3d,.layout-3d #view2d{display:none}
 .vhead{display:flex;align-items:center;gap:6px;padding:6px 8px;border-bottom:1px solid var(--line);background:var(--panel2);min-height:40px}

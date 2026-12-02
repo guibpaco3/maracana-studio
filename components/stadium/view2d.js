@@ -1,4 +1,4 @@
-// Vista bidimensional: "Arquibancada" (panorama visto do meio-campo) ou "Planta" (de cima).
+// Vista bidimensional: "Arquibancada" (desenrolada em escala real) ou "Planta" (de cima).
 // Cada cadeira é uma instância de um quadrado em um InstancedMesh -> dezenas de milhares sem custo.
 import * as THREE from "./vendor/three.module.min.js";
 import { FIELD_L, FIELD_W, fieldTexture, panoCut } from "./scenery.js";
@@ -46,11 +46,31 @@ export class View2D {
         X[j] = m.x[i]; Y[j] = -m.z[i]; W[j] = m.width[i] * 0.86; H[j] = 0.44; R[j] = m.yaw[i];
       }
     } else {
+      // Arquibancada desenrolada em escala real (metros): x = posição ao longo da própria fileira,
+      // y = distância subindo a arquibancada. Cada fileira mantém o comprimento verdadeiro.
       this.cut = panoCut(m.phi, this.vis);
+      let u0 = Infinity, u1 = -Infinity;
+      const U = new Float32Array(N);
       for (let j = 0; j < N; j++) {
-        const i = this.vis[j];
-        let u = m.phi[i] * DEG - this.cut; u = ((u % 360) + 360) % 360;
-        X[j] = u; Y[j] = m.elev[i] * DEG; W[j] = m.du[i] * DEG * 0.88; H[j] = m.dv[i] * DEG * 0.86; R[j] = 0;
+        let u = m.phi[this.vis[j]] * DEG - this.cut; u = ((u % 360) + 360) % 360;
+        U[j] = u; u0 = Math.min(u0, u); u1 = Math.max(u1, u);
+      }
+      const phic = (((u0 + u1) / 2 + this.cut) / DEG);
+      this.phic = phic;
+      const wrapPi = (a) => Math.atan2(Math.sin(a), Math.cos(a));
+      // referência por fileira: posição (arc) da fileira no ângulo central
+      const ref = new Map();
+      for (let j = 0; j < N; j++) {
+        const i = this.vis[j], key = m.layer[i] * 4096 + m.row[i];
+        const dphi = wrapPi(phic - m.phi[i]);
+        const r = ref.get(key);
+        if (!r || Math.abs(dphi) < Math.abs(r.d)) ref.set(key, { d: dphi, sc: m.arc[i] + dphi * Math.hypot(m.x[i], m.z[i]) });
+      }
+      for (let j = 0; j < N; j++) {
+        const i = this.vis[j], L = m.rowlen[i];
+        const sc = ref.get(m.layer[i] * 4096 + m.row[i]).sc;
+        let dx = (m.arc[i] - sc) % L; if (dx < -L / 2) dx += L; if (dx >= L / 2) dx -= L;
+        X[j] = dx; Y[j] = m.slope[i]; W[j] = m.width[i] * 0.86; H[j] = m.srow[i] * 0.72; R[j] = 0;
       }
     }
     for (let j = 0; j < N; j++) this.instOf[this.vis[j]] = j;
@@ -107,8 +127,8 @@ export class View2D {
           this.bg.add(ln);
         }
       }
-    } else if (this.vis.length) {
-      // linhas de referência das direções cardeais
+    } else if (false) {
+      // (sem linhas de referência na vista desenrolada)
       const lm = new THREE.LineBasicMaterial({ color: 0x24332c });
       let y0 = Infinity, y1 = -Infinity;
       for (let j = 0; j < this.Y.length; j++) { y0 = Math.min(y0, this.Y[j]); y1 = Math.max(y1, this.Y[j]); }
@@ -149,11 +169,17 @@ export class View2D {
     const planLike = this.mode === "plan" || this.ed.mode === "home";
     if (!planLike) for (let z = 0; z < nz; z++) if (zc[z] > 100 && m.zones[z].paintable) add(m.zones[z].name, zx[z] / zc[z], zy[z] / zc[z], "z");
     if (this.mode === "pano" && this.ed.mode !== "home" && this.vis.length) {
+      // direções cardeais: acima da cadeira mais baixa que está naquela direção
       let y1 = -Infinity;
       for (let j = 0; j < this.Y.length; j++) y1 = Math.max(y1, this.Y[j]);
       for (const [nm, deg] of [["LESTE", 0], ["SUL", 90], ["OESTE", 180], ["NORTE", 270]]) {
-        const u = (((deg - this.cut) % 360) + 360) % 360;
-        add(nm, u, y1 + 4, "dir");
+        const ph = deg / DEG;
+        let best = -1, bs = Infinity;
+        for (let j = 0; j < this.vis.length; j++) {
+          const i = this.vis[j];
+          if (Math.abs(Math.atan2(Math.sin(ph - m.phi[i]), Math.cos(ph - m.phi[i]))) < 0.03 && m.slope[i] < bs) { bs = m.slope[i]; best = j; }
+        }
+        if (best >= 0) add(nm, this.X[best], y1 + 5, "dir");
       }
     } else {
       for (const [nm, x, y] of [["NORTE", 0, 146], ["SUL", 0, -146], ["LESTE", 140, 0], ["OESTE", -140, 0]]) add(nm, x, y, "dir");
@@ -162,7 +188,7 @@ export class View2D {
 
   _updateLabels() {
     const w = this.w, h = this.h;
-    const blockPx = (this.mode === "pano" && this.ed.mode !== "home" ? 4.5 : 11) / this.scale;
+    const blockPx = 11 / this.scale;
     const showBlocks = blockPx > 30;
     for (const L of this.labels) {
       const sx = (L.x - this.cx) / this.scale + w / 2, sy = h / 2 - (L.y - this.cy) / this.scale;
@@ -233,7 +259,7 @@ export class View2D {
     if (!this.grid || !this.vis.length) { this.cx = 0; this.cy = 0; this.scale = 0.35; this._cam(); return; }
     let [x0, y0, x1, y1] = this.grid.bounds;
     if (this.mode === "plan" || this.ed.mode === "home") { x0 = Math.min(x0, -125); x1 = Math.max(x1, 125); y0 = Math.min(y0, -150); y1 = Math.max(y1, 150); }
-    else { y1 += 6; }
+    else { y1 += 8; }
     this.cx = (x0 + x1) / 2; this.cy = (y0 + y1) / 2;
     this.scale = Math.max((x1 - x0) / this.w, (y1 - y0) / this.h) * 1.08;
     this._cam();

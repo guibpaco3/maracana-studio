@@ -141,6 +141,8 @@ def write_component_data(cfg: dict, model: dict, h: str) -> None:
         ("x", "f32", a["x"]), ("y", "f32", a["y"]), ("z", "f32", a["z"]), ("yaw", "f32", a["yaw"]),
         ("width", "f32", a["width"]), ("phi", "f32", a["phi"]), ("elev", "f32", a["elev"]),
         ("du", "f32", a["du"]), ("dv", "f32", a["dv"]),
+        ("arc", "f32", a["arc"]), ("rowlen", "f32", a["rowlen"]), ("slope", "f32", a["slope"]),
+        ("srow", "f32", a["srow"]),
         ("nbr0", "i32", a["nbr"][0]), ("nbr1", "i32", a["nbr"][1]), ("nbr2", "i32", a["nbr"][2]),
         ("nbr3", "i32", a["nbr"][3]),
         ("zone", "u16", a["zone"]), ("block", "u16", a["block"]), ("row", "u16", a["row"]),

@@ -144,24 +144,24 @@
   },
   "eye_height": 1.7,
   "bowl": {
-   "a0": 44.0,
-   "b0": 69.0,
-   "n_inner": 3.2,
-   "n_outer": 2.25,
-   "d_max": 72.0,
+   "a0": 47.0,
+   "b0": 70.0,
+   "n_inner": 2.6,
+   "n_outer": 2.05,
+   "d_max": 74.0,
    "_doc": "Superelipse |x/a|^n + |z/b|^n = 1 com x = leste(+), z = sul(+); a = a0 + d, b = b0 + d; n interpolado linearmente por d (afastamento horizontal da borda interna do anel inferior)."
   },
   "seat_depth_ratio": 0.55,
   "aisle_width": 1.2,
   "roof": {
    "inner_d": 4.0,
-   "inner_y": 49.0,
-   "outer_d": 74.0,
-   "outer_y": 46.0,
+   "inner_y": 48.0,
+   "outer_d": 70.0,
+   "outer_y": 45.0,
    "_status": "estimativa visual; cobertura documentada: ~96% dos assentos (Anexo VII p.18)"
   },
   "facade": {
-   "d": 76.0,
+   "d": 72.0,
    "height": 42.0
   }
  },
@@ -598,7 +598,7 @@
      "id": "CAM-O-N3",
      "level": "N3",
      "kind": "camarote",
-     "d0": 31.0,
+     "d0": 38.0,
      "rows": 4,
      "row_depth": 0.9,
      "y0": 21.0,
@@ -776,9 +776,9 @@
     {
      "id": "O-N5",
      "level": "N5",
-     "d0": 40.0,
+     "d0": 46.2,
      "rows": 22,
-     "row_depth": 0.85,
+     "row_depth": 0.9,
      "y0": 27.0,
      "rise0": 0.5,
      "rise1": 0.56,
@@ -958,9 +958,9 @@
     {
      "id": "S-N5",
      "level": "N5",
-     "d0": 57.4,
+     "d0": 57.0,
      "rows": 10,
-     "row_depth": 0.8,
+     "row_depth": 0.9,
      "y0": 33.0,
      "rise0": 0.55,
      "rise1": 0.6,
@@ -1264,10 +1264,10 @@
     {
      "id": "L-N3",
      "level": "N3",
-     "d0": 36.0,
+     "d0": 35.6,
      "rows": 40,
-     "row_depth": 0.8,
-     "y0": 21.0,
+     "row_depth": 0.76,
+     "y0": 20.0,
      "rise0": 0.44,
      "rise1": 0.56,
      "segments": [
@@ -1456,9 +1456,9 @@
     {
      "id": "N-N5",
      "level": "N5",
-     "d0": 57.4,
+     "d0": 57.0,
      "rows": 10,
-     "row_depth": 0.8,
+     "row_depth": 0.9,
      "y0": 33.0,
      "rise0": 0.55,
      "rise1": 0.6,

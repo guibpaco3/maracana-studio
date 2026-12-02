@@ -33,7 +33,7 @@ from pathlib import Path
 
 import numpy as np
 
-GEOMETRY_VERSION = "4"
+GEOMETRY_VERSION = "5"
 LUT_N = 4096
 TWO_PI = 2.0 * math.pi
 
@@ -180,7 +180,7 @@ def build_seats(cfg: dict) -> dict:
     layers = _layers_from_config(cfg)
 
     cols = {k: [] for k in ("x", "y", "z", "nx", "nz", "width", "rise", "zone", "layer", "row", "number",
-                            "block", "prog", "rowlen")}
+                            "block", "prog", "rowlen", "arc", "slope", "srow")}
     structure = []
     block_order: list[str] = []
     block_info: dict[str, dict] = {}
@@ -267,6 +267,11 @@ def build_seats(cfg: dict) -> dict:
                     float(np.mod(cv.s_of_phi(lay.phi_from) - cv.s_of_phi(lay.phi_from - lay.span), cv.P)), 1e-6))
                 cols["prog"].append(prog)
                 cols["rowlen"].append(np.full(n, cv.P))
+                # vista "desenrolada": posição ao longo da fileira (m) e distância subindo a arquibancada (m)
+                cols["arc"].append(np.mod(s, cv.P))
+                d_e = lay.edge_d(r + depth_ratio)
+                cols["slope"].append(np.full(n, math.hypot(d_e, heights[r])))
+                cols["srow"].append(np.full(n, math.hypot(lay.edge_d(r + 1) - lay.edge_d(r), rises[r])))
 
         # ---------------- estrutura 3D (polilinhas das bordas dos degraus)
         deg_span = math.degrees(lay.span)

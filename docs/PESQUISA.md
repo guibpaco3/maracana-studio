@@ -57,7 +57,8 @@ As categorias comerciais da p.18 (cativas 4.835, camarotes 2.118, imprensa 2.789
 
 Não há planta cotada pública com a posição de cada cadeira. Por isso, tudo abaixo é reconstrução:
 
-- **Forma do anel:** superelipse `|x/a|^n + |z/b|^n = 1`, com `a = 44 + d`, `b = 69 + d`. O expoente `n` vai de 3,2 (borda do campo) a 2,25 (fachada). Os valores foram calibrados para reproduzir o mapa oficial.
+- **Forma do anel:** superelipse `|x/a|^n + |z/b|^n = 1`, com `a = 47 + d`, `b = 70 + d`. O expoente `n` vai de 2,6 (borda do campo, cantos arredondados) a 2,05 (fachada, praticamente uma elipse), como o contorno oval do Maracanã.
+- **Anel superior contínuo:** começa a 31 m e termina a 66 m da borda do anel inferior nos quatro lados. Cada lado divide essa faixa entre seus níveis (N/S: N2 + N5; Leste: camarotes + N3; Oeste: camarotes + N5), então o contorno interno e o externo não têm degraus.
 - **Fileiras e alturas por nível:**
   - N1: 37 fileiras, com profundidade de 0,80 m;
   - N2: 31 fileiras;
@@ -69,6 +70,12 @@ Não há planta cotada pública com a posição de cada cadeira. Por isso, tudo 
 - **Cadeiras por fileira:** distribuídas proporcionalmente ao comprimento da fileira (maiores restos), de modo que o total de cada bloco é **exato**.
 - **Numeração:** em sentido anti-horário dentro da fileira. A ordem real pode diferir.
 - **Cobertura, fachada, camarotes e Lounge:** posições e alturas aproximadas.
+
+## Vistas do editor
+
+- **Planta:** o estádio visto de cima, Norte para cima.
+- **Arquibancada:** os setores escolhidos desenrolados em escala real. Cada fileira aparece com o comprimento verdadeiro, e os níveis ficam empilhados pela distância subindo a arquibancada. Por isso o setor tem forma de trapézio, mais largo em cima.
+- **Imagem → Mosaico:** continua projetando a imagem como vista do meio-campo, para que o desenho pareça correto para quem está no estádio.
 
 ## Como corrigir
 
